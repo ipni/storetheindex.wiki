@@ -46,8 +46,8 @@ To expand the volumes manually and update the statefulset:
    ```sh
    $ kubectl get pvc -n storetheindex
    NAME             STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
-   data-indexer-0   Bound    pvc-d773f111-971d-486c-b206-595b0864f409   20Ti       RWO            io2            125d
-   data-indexer-1   Bound    pvc-455c811b-5aed-4f97-88d6-be06e97d30d3   20Ti       RWO            io2            125d
+   data-indexer-0   Bound    pvc-000000000000000000000000000000000000   20Ti       RWO            io2            125d
+   data-indexer-1   Bound    pvc-000000000000000000000000000000000000   20Ti       RWO            io2            125d
    ```
    The `CAPACITY` column should show the new size.
 
