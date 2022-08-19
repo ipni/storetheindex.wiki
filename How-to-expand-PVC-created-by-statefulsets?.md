@@ -1,4 +1,3 @@
-# How to expand PVC created by statefulsets?
 
 Statefulset can be configured to create persistent volume claims (PVC) for the pods it manages. Though convenient, such volumes created by statefulset are not modifiable. This is because the `volumeClaims` section in the statefulset is immutable even if the storage class used by the PVC permits expansion of volumes.
 
