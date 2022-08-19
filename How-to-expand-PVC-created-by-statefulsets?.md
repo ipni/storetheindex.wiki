@@ -1,9 +1,9 @@
 
 Statefulset can be configured to create persistent volume claims (PVC) for the pods it manages. Though convenient, such volumes created by statefulset are not modifiable. This is because the `volumeClaims` section in the statefulset is immutable even if the storage class used by the PVC permits expansion of volumes.
 
-Storetheindex `prod` and `dev` instances that are created based on [`storetheindex`](deploy/manifests/base/storetheindex) kustomization create PVCs in this way. Both use expandable volumes of type `io2` but their disk cannot be expanded by modifying the relevant statefulset patches for each of the environments.
+Storetheindex `prod` and `dev` instances that are created based on [`storetheindex`](deploy/manifests/base/storetheindex) kustomization create PVCs in this way. Both use expandable volumes of type `io2` but their disk cannot be expanded by modifying the relevant statefulset patches for each of the environments. Note that we do not need to do any of this for instances that are created based on [`storetheindex-single`](deploy/manifests/base/storetheindex-single) kustomization, and we can simply edit the PVC size in `pvc.yaml` and get that merged. So before beginning, check that the PVCs are indeed created by `storetheindex` kustomization.
 
-To work around this, the statefulset can be manually re-created with the expanded volumes without affecting the running pods. Before explaining the steps on how to do this, make sure:
+To work around the immutability issue, the statefulset can be manually re-created with the expanded volumes without affecting the running pods. Before explaining the steps on how to do this, make sure:
 * your machine is [authenticated and configured to contact the relevant EKS cluster](https://docs.aws.amazon.com/eks/latest/userguide/create-kubeconfig.html)
 * the latest versions of [`kubectl`](https://kubernetes.io/docs/tasks/tools/) and [`flux`](https://fluxcd.io/docs/cmd/) CLI tools are installed.
 
