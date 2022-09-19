@@ -64,9 +64,11 @@ To expand the volumes manually and update the statefulset:
    ```
    Note the `READY` column showing `2/2` i.e. 2 out of 2 pods are ready.
 
-## Things that could go wrong and what to do about it
+## Troubleshooting
 
-* **PVC volume size change does not get applied** This can happen when the controller responsible for applying the changes cannot perform them, say because hitting disk quota on the region. To investigate further probe the state of the PVC in question (e.g. `data-indexer-0`) by running:
+
+### PVC volume size change is not applied
+This can happen when the controller responsible for applying the changes cannot perform them, say because hitting disk quota on the region. To investigate further probe the state of the PVC in question (e.g. `data-indexer-0`) by running:
 
    `kubectl describe pvc -n storetheindex data-indexer-0`
    
