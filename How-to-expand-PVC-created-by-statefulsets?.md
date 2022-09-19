@@ -72,11 +72,7 @@ This can happen when the controller responsible for applying the changes cannot 
 
    `kubectl describe pvc -n storetheindex data-indexer-0`
    
-    Under `Events` section you should be able to see the log of events that occurred while the controller attempted to apply the changes. 
-
-That should serve as clues on what might be wrong.
-
-   If no such events are listed, either the PVC was not edited correctly or the controller is not running.
+Under `Events` section you should be able to see the log of events that occurred while the controller attempted to apply the changes. That should serve as clues on what might be wrong. If no such events are listed, either the PVC was not edited correctly or the controller is not running.
 
 ### Exceeded maximum storage limit
 Each AWS region has a maximum storage limit which may be hit during volume expansion. Here is an example of the event message signalling this:
