@@ -70,7 +70,21 @@ To expand the volumes manually and update the statefulset:
 
    `kubectl describe pvc -n storetheindex data-indexer-0`
    
-   Under `Events` section you should be able to see the log of events that occurred while the controller attempted to apply the changes. That should serve as clues on what might be wrong.
+    Under `Events` section you should be able to see the log of events that occurred while the controller attempted to apply the changes. 
+
+That should serve as clues on what might be wrong.
 
    If no such events are listed, either the PVC was not edited correctly or the controller is not running.
- 
+
+### Exceeded maximum storage limit
+Each AWS region has a maximum storage limit which may be hit during volume expansion. Here is an example of the event message signalling this:
+
+> You have exceeded your maximum io2 storage limit of 200 TiB in this region. Please contact AWS Support to request an Elastic Block Store service limit increase
+
+* Open the AWS Console
+* Go to [Service Quotas](https://us-east-2.console.aws.amazon.com/servicequotas/home?region=us-east-2#)
+* Extract the volume time from the event message and find the corresponding quota section under Amazon EBS. The example message above pointes at `io2` volumes, the corresponding quota section for which is [Storage for Provisioned IOPS SSD (io2) volumes, in TiB](https://us-east-2.console.aws.amazon.com/servicequotas/home/services/ebs/quotas/L-09BD8365).
+* Click on "Request quota increase" and create a new case. There is a judgment call on the amount to request. Usually twice the current amount is a reasonable number. See [previous case](https://support.console.aws.amazon.com/support/home#/case/?displayId=10553166141) as an example.
+* Submit the case and wait for it to be actioned.
+* Once actioned, go back to checking the affected PVCs. They should automatically expand.
+* Follow on with any remaining steps.
