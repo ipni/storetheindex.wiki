@@ -83,7 +83,7 @@ Each AWS region has a maximum storage limit which may be hit during volume expan
 
 * Open the AWS Console
 * Go to [Service Quotas](https://us-east-2.console.aws.amazon.com/servicequotas/home?region=us-east-2#)
-* Extract the volume time from the event message and find the corresponding quota section under Amazon EBS. The example message above pointes at `io2` volumes, the corresponding quota section for which is [Storage for Provisioned IOPS SSD (io2) volumes, in TiB](https://us-east-2.console.aws.amazon.com/servicequotas/home/services/ebs/quotas/L-09BD8365).
+* Extract the volume type from the event message and find the corresponding quota section under Amazon EBS. The example message above pointes at `io2` volumes, the corresponding quota section for which is [Storage for Provisioned IOPS SSD (io2) volumes, in TiB](https://us-east-2.console.aws.amazon.com/servicequotas/home/services/ebs/quotas/L-09BD8365).
 * Click on "Request quota increase" and create a new case. There is a judgment call on the amount to request. Usually twice the current amount is a reasonable number. See [previous case](https://support.console.aws.amazon.com/support/home#/case/?displayId=10553166141) as an example.
 * Submit the case and wait for it to be actioned.
 * Once actioned, go back to checking the affected PVCs. They should automatically expand.
